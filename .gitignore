@@ -1,0 +1,139 @@
+# Ignore IDEA project settings
+.idea/
+*.iml
+out/
+target/
+
+# Ignore Eclipse project settings
+.classpath
+.project
+.settings/
+
+# Ignore IntelliJ project settings
+*.ipr
+*.iws
+*.iml
+modules.xml
+.out/
+target/
+
+# Ignore NetBeans project settings
+nbproject/
+build.xml
+nbbuild.xml
+nbprivate/
+private/
+
+# Ignore Visual Studio Code project settings
+.vscode/
+*.code-workspace
+*.suo
+*.ntvs*
+*.nupkg
+*.user
+*.vsx
+*.vssscc
+*.sln
+localhistory/
+
+# Ignore Sublime Text project settings
+*.sublime-project
+*.sublime-workspace
+
+# Ignore Package Control files
+*.nupkg
+*.nuspec
+packages/
+
+# Ignore Node.js project settings
+node_modules/
+
+# Ignore Bower component cache
+bower_components/
+
+# Ignore Composer files
+vendor/
+composer.lock
+
+# Ignore Laravel project settings
+homestead.db
+homestead.db.bak
+vendor/
+
+# Ignore CodeIgniter project settings
+coverage/
+
+# Ignore PyCharm project settings
+.pycharm/
+
+# Ignore Django project settings
+db.sqlite3
+db.sqlite3-journal
+*.sqlite
+
+# Ignore Flutter project settings
+/build/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/AppFrameworkInfo.plist
+ios/Podfile.lock
+flutter_plugins/
+flutter_plugins_registrant.dart
+ios/Runner/GeneratedInfo.plist
+local.properties
+GeneratedPluginRegistrant.h
+
+# Ignore Ruby project settings
+.rvm/
+.ruby-version
+
+# Ignore Vagrant project settings
+.vagrant/
+
+# Ignore Cargo project settings
+target/
+
+# Ignore Docker project settings
+Dockerfile
+*.dockerignore
+docker-compose*.yml
+docker-compose*.override.yml
+.env
+.env.*.local
+.env.*.example
+
+# Ignore Google Cloud project settings
+.gcloudignore
+
+# Ignore Google Cloud Build project settings
+cloudbuild.yaml
+
+# Ignore Google App Engine project settings
+app.yaml
+appengine-web.xml
+*.log
+*.log.json
+
+# Ignore Google Cloud Endpoints project settings
+openapi.yaml
+openapi.json
+
+# Ignore Google Cloud Functions project settings
+gcf-*
+gcf.js.map
+.gcloud-*
+
+# Ignore Google Cloud Run project settings
+Dockerfile
+.cloudbuild.yaml
+.gcloudignore
+
+# Ignore Google Kubernetes Engine project settings
+.kubernetes/
+
+# Ignore Google Cloud Build configuration files
+cloudbuild.yaml
+
+# Ignore Google Cloud Shell configuration files
+user_variables.sh
+user_aliases.sh
+user_startup.sh

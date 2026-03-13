@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "Microservices Kafka Lab",
+    "description": "Postman collection for testing the Event-Driven Microservices architecture with Kafka KRaft",
+    "_postman_id": "kafka-microservices-lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Order Service",
+      "item": [
+        {
+          "name": "Create Order (via Gateway)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1001\",\n  \"item\": \"Laptop\",\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/orders",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["orders"]
+            },
+            "description": "Creates an order via API Gateway → Order Service → Publishes to Kafka topic 'order-topic'"
+          }
+        },
+        {
+          "name": "Create Order - Phone",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1002\",\n  \"item\": \"Phone\",\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/orders",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["orders"]
+            }
+          }
+        },
+        {
+          "name": "Create Order - Monitor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1003\",\n  \"item\": \"Monitor\",\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/orders",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["orders"]
+            }
+          }
+        },
+        {
+          "name": "Order Service Health (Direct)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8081/orders/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["orders", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Inventory Service",
+      "item": [
+        {
+          "name": "Check Stock (via Gateway)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/inventory/stock",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["inventory", "stock"]
+            },
+            "description": "Check current stock levels after orders have been processed"
+          }
+        },
+        {
+          "name": "Inventory Health (Direct)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/inventory/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["inventory", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Billing Service",
+      "item": [
+        {
+          "name": "Get All Invoices (via Gateway)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/billing/invoices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["billing", "invoices"]
+            },
+            "description": "Retrieve all generated invoices after Kafka events were consumed"
+          }
+        },
+        {
+          "name": "Billing Health (Direct)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8083/billing/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["billing", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. API Gateway",
+      "item": [
+        {
+          "name": "Gateway Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Gateway Routes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/actuator/gateway/routes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["actuator", "gateway", "routes"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
